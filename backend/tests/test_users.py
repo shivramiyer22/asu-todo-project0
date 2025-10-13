@@ -122,3 +122,7 @@ def test_update_user_profile():
     assert response.status_code == 200
     data = response.json()
     assert data["full_name"] == "Updated Name"
+
+
+
+

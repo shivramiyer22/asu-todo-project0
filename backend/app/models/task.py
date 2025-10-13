@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import List, Optional
 from enum import Enum
-from beanie import Document, Link
+from beanie import Document
 from pydantic import Field, BaseModel
 from app.models.user import User
 
@@ -37,7 +37,7 @@ class Task(Document):
     deadline: Optional[datetime] = None
     status: TaskStatus = Field(default=TaskStatus.INCOMPLETE)
     labels: List[Label] = Field(default_factory=list)
-    user_id: Link[User]
+    user_id: str
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
     

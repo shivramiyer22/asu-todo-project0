@@ -1,0 +1,46 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]:
+        - img [ref=e6]
+        - generic [ref=e9]: TODO App
+      - heading "Welcome to your task manager" [level=2] [ref=e10]
+      - paragraph [ref=e11]: Organize your tasks and boost your productivity
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e16]: Create Account
+        - generic [ref=e18]:
+          - generic [ref=e19]:
+            - generic [ref=e20]: Full Name
+            - textbox "Full Name" [ref=e21]:
+              - /placeholder: Enter your full name
+              - text: Test User
+          - generic [ref=e22]:
+            - generic [ref=e23]: Email
+            - textbox "Email" [ref=e24]:
+              - /placeholder: Enter your email
+              - text: test1760345208365@example.com
+          - generic [ref=e25]:
+            - generic [ref=e26]: Password
+            - textbox "Password" [ref=e27]:
+              - /placeholder: Enter your password
+              - text: Test123!
+          - generic [ref=e28]:
+            - generic [ref=e29]: Confirm Password
+            - textbox "Confirm Password" [ref=e30]:
+              - /placeholder: Confirm your password
+              - text: Test123!
+          - button "Create Account" [ref=e31]
+      - paragraph [ref=e33]:
+        - text: Already have an account?
+        - link "Sign in here" [ref=e34] [cursor=pointer]:
+          - /url: /login
+          - button "Sign in here" [ref=e35]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e41] [cursor=pointer]:
+    - img [ref=e42]
+  - alert [ref=e46]
+```

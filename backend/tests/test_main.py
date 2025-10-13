@@ -34,3 +34,7 @@ def test_redoc_available():
     """Test that ReDoc documentation is available."""
     response = client.get("/redoc")
     assert response.status_code == 200
+
+
+
+

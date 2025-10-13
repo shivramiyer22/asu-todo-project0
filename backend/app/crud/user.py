@@ -8,29 +8,36 @@ from app.utils.authentication import get_password_hash, verify_password
 
 async def create_user(user_data: UserCreate) -> User:
     """Create a new user."""
-    # Check if user already exists
-    existing_user = await User.find_one(User.email == user_data.email)
-    if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email already registered"
+    try:
+        # Check if user already exists
+        existing_user = await User.find_one(User.email == user_data.email)
+        if existing_user:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Email already registered"
+            )
+        
+        # Hash the password
+        hashed_password = get_password_hash(user_data.password)
+        
+        # Create user document
+        user = User(
+            email=user_data.email,
+            hashed_password=hashed_password,
+            full_name=user_data.full_name,
+            created_at=datetime.utcnow(),
+            updated_at=datetime.utcnow()
         )
-    
-    # Hash the password
-    hashed_password = get_password_hash(user_data.password)
-    
-    # Create user document
-    user = User(
-        email=user_data.email,
-        hashed_password=hashed_password,
-        full_name=user_data.full_name,
-        created_at=datetime.utcnow(),
-        updated_at=datetime.utcnow()
-    )
-    
-    # Save to database
-    await user.insert()
-    return user
+        
+        # Save to database
+        await user.insert()
+        return user
+    except Exception as e:
+        print(f"Error in create_user: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to create user: {str(e)}"
+        )
 
 
 async def get_user_by_email(email: str) -> Optional[User]:
@@ -92,3 +99,6 @@ async def delete_user(user_id: str) -> bool:
     
     await user.delete()
     return True
+
+
+

@@ -276,3 +276,7 @@ backend/
 - `DEBUG`: Debug mode (True/False)
 - `HOST`: Server host (default: 0.0.0.0)
 - `PORT`: Server port (default: 8000)
+
+
+
+

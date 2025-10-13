@@ -32,12 +32,19 @@ class TaskCreate(TaskBase):
     """Schema for task creation."""
     labels: Optional[List[LabelCreate]] = Field(default_factory=list)
     
-    @validator('deadline')
-    def validate_deadline(cls, v):
-        """Validate deadline is in the future."""
-        if v is not None and v <= datetime.utcnow():
-            raise ValueError('Deadline must be in the future')
-        return v
+    # @validator('deadline')
+    # def validate_deadline(cls, v):
+    #     """Validate deadline is in the future."""
+    #     if v is not None:
+    #         # Convert to UTC if timezone-aware, otherwise assume UTC
+    #         if v.tzinfo is not None:
+    #             v_utc = v.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    #         else:
+    #             v_utc = v
+    #         
+    #         if v_utc <= datetime.utcnow():
+    #             raise ValueError('Deadline must be in the future')
+    #     return v
 
 
 class TaskUpdate(BaseModel):
@@ -47,13 +54,21 @@ class TaskUpdate(BaseModel):
     priority: Optional[Priority] = None
     deadline: Optional[datetime] = None
     status: Optional[TaskStatus] = None
+    labels: Optional[List[LabelCreate]] = None
     
-    @validator('deadline')
-    def validate_deadline(cls, v):
-        """Validate deadline is in the future."""
-        if v is not None and v <= datetime.utcnow():
-            raise ValueError('Deadline must be in the future')
-        return v
+    # @validator('deadline')
+    # def validate_deadline(cls, v):
+    #     """Validate deadline is in the future."""
+    #     if v is not None:
+    #         # Convert to UTC if timezone-aware, otherwise assume UTC
+    #         if v.tzinfo is not None:
+    #             v_utc = v.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    #         else:
+    #             v_utc = v
+    #         
+    #         if v_utc <= datetime.utcnow():
+    #             raise ValueError('Deadline must be in the future')
+    #     return v
 
 
 class TaskResponse(TaskBase):

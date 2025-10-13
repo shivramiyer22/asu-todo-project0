@@ -29,7 +29,7 @@ async def create_new_task(
         deadline=task.deadline,
         status=task.status,
         labels=[{"name": label.name, "color": label.color} for label in task.labels],
-        user_id=str(task.user_id.id),
+        user_id=str(task.user_id),
         created_at=task.created_at,
         updated_at=task.updated_at
     )
@@ -53,7 +53,7 @@ async def get_user_tasks(
             deadline=task.deadline,
             status=task.status,
             labels=[{"name": label.name, "color": label.color} for label in task.labels],
-            user_id=str(task.user_id.id),
+            user_id=str(task.user_id),
             created_at=task.created_at,
             updated_at=task.updated_at
         ))
@@ -85,7 +85,7 @@ async def get_task(
         deadline=task.deadline,
         status=task.status,
         labels=[{"name": label.name, "color": label.color} for label in task.labels],
-        user_id=str(task.user_id.id),
+        user_id=str(task.user_id),
         created_at=task.created_at,
         updated_at=task.updated_at
     )
@@ -113,7 +113,7 @@ async def update_task_details(
         deadline=task.deadline,
         status=task.status,
         labels=[{"name": label.name, "color": label.color} for label in task.labels],
-        user_id=str(task.user_id.id),
+        user_id=str(task.user_id),
         created_at=task.created_at,
         updated_at=task.updated_at
     )
@@ -157,7 +157,7 @@ async def add_label_to_task_endpoint(
         deadline=task.deadline,
         status=task.status,
         labels=[{"name": label.name, "color": label.color} for label in task.labels],
-        user_id=str(task.user_id.id),
+        user_id=str(task.user_id),
         created_at=task.created_at,
         updated_at=task.updated_at
     )
@@ -185,7 +185,10 @@ async def remove_label_from_task_endpoint(
         deadline=task.deadline,
         status=task.status,
         labels=[{"name": label.name, "color": label.color} for label in task.labels],
-        user_id=str(task.user_id.id),
+        user_id=str(task.user_id),
         created_at=task.created_at,
         updated_at=task.updated_at
     )
+
+
+

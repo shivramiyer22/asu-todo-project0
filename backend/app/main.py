@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan manager."""
@@ -16,14 +17,24 @@ async def lifespan(app: FastAPI):
     mongodb_url = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
     database_name = os.getenv("DATABASE_NAME", "todo_app")
     
-    await init_database(mongodb_url, database_name)
-    print("Database initialized successfully")
+    print(f"Connecting to MongoDB: {mongodb_url}")
+    print(f"Database name: {database_name}")
+    
+    try:
+        await init_database(mongodb_url, database_name)
+        print("Database initialized successfully")
+    except Exception as e:
+        print(f"Database initialization failed: {e}")
+        print("Server will start without database connection")
     
     yield
     
     # Shutdown
-    await close_database()
-    print("Database connection closed")
+    try:
+        await close_database()
+        print("Database connection closed")
+    except Exception as e:
+        print(f"Error closing database connection: {e}")
 
 
 # Create FastAPI application
@@ -50,6 +61,12 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc"
 )
+
+origins = [
+    "http://localhost:3000", "http://127.0.0.1:3000",  # Allow requests from your frontend
+    # You can add other origins here if needed
+]
+
 
 # Add CORS middleware
 app.add_middleware(

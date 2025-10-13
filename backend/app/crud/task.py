@@ -4,38 +4,44 @@ from fastapi import HTTPException, status
 from app.models.task import Task, Label
 from app.models.user import User
 from app.schemas.task import TaskCreate, TaskUpdate, LabelCreate
-from beanie import Link
 
 
 async def create_task(task_data: TaskCreate, user: User) -> Task:
     """Create a new task for a user."""
-    # Convert label schemas to label models
-    labels = []
-    if task_data.labels:
-        for label_data in task_data.labels:
-            label = Label(name=label_data.name, color=label_data.color)
-            labels.append(label)
-    
-    # Create task document
-    task = Task(
-        title=task_data.title,
-        description=task_data.description,
-        priority=task_data.priority,
-        deadline=task_data.deadline,
-        labels=labels,
-        user_id=Link(user),
-        created_at=datetime.utcnow(),
-        updated_at=datetime.utcnow()
-    )
-    
-    # Save to database
-    await task.insert()
-    return task
+    try:
+        # Convert label schemas to label models
+        labels = []
+        if task_data.labels:
+            for label_data in task_data.labels:
+                label = Label(name=label_data.name, color=label_data.color)
+                labels.append(label)
+        
+        # Create task document
+        task = Task(
+            title=task_data.title,
+            description=task_data.description,
+            priority=task_data.priority,
+            deadline=task_data.deadline,
+            labels=labels,
+            user_id=str(user.id),
+            created_at=datetime.utcnow(),
+            updated_at=datetime.utcnow()
+        )
+        
+        # Save to database
+        await task.insert()
+        return task
+    except Exception as e:
+        print(f"Error in create_task: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to create task: {str(e)}"
+        )
 
 
 async def get_tasks_by_user(user: User, label_filter: Optional[str] = None) -> List[Task]:
     """Get all tasks for a user, optionally filtered by label."""
-    query = Task.find(Task.user_id == user.id)
+    query = Task.find(Task.user_id == str(user.id))
     
     if label_filter:
         # Filter tasks that contain the specified label
@@ -48,7 +54,7 @@ async def get_tasks_by_user(user: User, label_filter: Optional[str] = None) -> L
 async def get_task_by_id(task_id: str, user: User) -> Optional[Task]:
     """Get a specific task by ID for a user."""
     task = await Task.get(task_id)
-    if not task or task.user_id != user.id:
+    if not task or task.user_id != str(user.id):
         return None
     return task
 
@@ -64,7 +70,17 @@ async def update_task(task_id: str, task_data: TaskUpdate, user: User) -> Option
     if not update_data:
         return task
     
-    # Update task fields
+    # Handle labels separately since they need special conversion
+    if 'labels' in update_data:
+        labels = []
+        if update_data['labels']:
+            for label_data in update_data['labels']:
+                label = Label(name=label_data['name'], color=label_data['color'])
+                labels.append(label)
+        task.labels = labels
+        del update_data['labels']  # Remove from update_data to avoid direct assignment
+    
+    # Update other task fields
     for field, value in update_data.items():
         setattr(task, field, value)
     
@@ -117,7 +133,10 @@ async def remove_label_from_task(task_id: str, label_name: str, user: User) -> O
 async def filter_tasks_by_label(user: User, label_name: str) -> List[Task]:
     """Filter tasks by label name (stretch goal)."""
     tasks = await Task.find(
-        Task.user_id == user.id,
+        Task.user_id == str(user.id),
         Task.labels.name == label_name
     ).to_list()
     return tasks
+
+
+
